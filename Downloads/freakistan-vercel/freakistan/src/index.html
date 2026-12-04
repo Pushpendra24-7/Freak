@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="tc" content="#070b16">
+<!-- Vercel Web Analytics -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>try{var _t=localStorage.getItem("fk_theme");if(_t==="light"){document.documentElement.setAttribute("data-theme","light");document.getElementById("tc").content="#eef1fb"}}catch(e){}</script>
+<title>🎬 FREAKISTAN</title>
+<meta name="rating" content="RTA-5042-1996-1400-1577-RTA">
+<meta name="description" content="FREAKISTAN - premium streaming for mature audiences (18+). Demo build with placeholder art.">
+<link id="fav" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23ff3d6e'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EF%3C/text%3E%3Ccircle cx='24' cy='8' r='4' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap"></noscript>
+<meta name="referrer" content="same-origin">
+<script>
+/* weak device / data saver -> "lite" look (no blur layers, lighter 3D). Also kick off the feed request right now, before any JS has loaded. */
+(function(){var n=navigator,c=n.connection||{};
+if(c.saveData||(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||innerWidth<800||/Mobi|Android/i.test(n.userAgent))document.documentElement.classList.add('lite');
+window.__feed=fetch('/api/feed?page=1&per=24').then(function(r){return r.ok?r.json():null}).catch(function(){return null})})();
+</script>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/assets/gsap.min.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain"></div><div class="vig"></div>
+<div id="cur"></div>
+<div id="loader"><div class="lg" aria-label="Freakistan"><span>FREAK</span><span style="color:var(--txt);font-style:normal;font-family:var(--disp)">ISTAN</span></div></div>
+<div id="wipe"></div><div id="toasts" aria-live="polite"></div>
+
+<!-- AGE GATE -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+  <div class="gcard glass">
+    <h1 id="gt">Adults only</h1>
+    <p>FREAKISTAN streams mature titles. Enter your date of birth to continue.</p>
+    <label>Date of birth<input type="date" id="dob" required></label>
+    <p id="gerr" role="alert"></p>
+    <div class="grow"><button class="btn mag" id="gin">I am 18 or older</button><button class="btn ghost" id="gout">Exit</button></div>
+    <small>Parental controls: this site carries an RTA label so filtering software can block it. Parents can enable device-level controls or tools like Net Nanny and Qustodio.</small>
+  </div>
+</div>
+
+<div id="app" class="locked" inert>
+<nav class="top glass" aria-label="Main">
+  <div class="brand">FREAK<em>istan</em></div>
+  <div class="links"><a href="#top">Home</a><a href="#rows">Browse</a><a href="#cw">My list</a></div>
+  <div class="sp"></div>
+  <div class="srch" id="srch"><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"><button class="ib" id="sb" aria-label="Search">&#9906;</button></div>
+  <button class="ib" id="theme" aria-label="Switch to light mode" title="Light / dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
+  <div class="pw"><button class="ib" id="pb" aria-expanded="false" aria-haspopup="true" aria-label="Profile">&#9679;</button>
+    <div class="menu glass" id="menu" hidden><button id="surp">Surprise me</button><button>Profile</button><button>Parental controls</button><button id="reset">Reset age check</button></div></div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hc glass">
+    <div class="tags"><span class="tag">Amateur</span><span class="tag">Hardcore</span><span class="tag">18+</span></div>
+    <h2 id="ht">Loading.....</h2>
+    <div class="meta"><b>&#9733; 9.1</b><span class="r18">18+</span><span data-dur="0">3:00</span></div>
+    <p class="d">A city that only dims, never sleeps. One signal left to answer.</p>
+    <div class="hb"><button class="btn mag" id="hplay">&#9654; Play</button><button class="btn ghost mag" id="hinfo">More info</button></div>
+  </div>
+  <div class="hint glass" id="hint" aria-hidden="true">Drag to turn her &middot; tap to spin</div>
+</section>
+
+<main>
+  <div class="chips glass" id="chips" role="group" aria-label="Categories"><span class="ind" id="ind"></span></div>
+  <div id="rows"></div>
+  <div style="text-align:center;margin-top:30px"><button class="btn" id="more" hidden>Load more videos</button></div>
+</main>
+<p class="credit">3D model &ldquo;Woman Seated V13&rdquo; by <a href="https://sketchfab.com/Fadly.W" target="_blank" rel="noopener">Fadly.W</a> on <a href="https://sketchfab.com/3d-models/woman-seated-v13-a823efd9a63241c29a9eccd65c79a183" target="_blank" rel="noopener">Sketchfab</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+</div>
+
+<div class="bnav glass" id="bnav"><button data-go="#top">&#8962;<span>Home</span></button><button data-go="#rows">&#9638;<span>Browse</span></button><button id="mq">&#9906;<span>Search</span></button><button data-go="#cw">&#9654;<span>Resume</span></button></div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+  <div class="mbox" id="mbox">
+    <button class="mx glass" id="mclose" aria-label="Close">&#10005;</button>
+    <div class="mscroll">
+    <div class="mart" id="mart"></div>
+    <div class="mbody">
+      <div class="tags mi" id="mtags"></div><h2 class="mi" id="mt"></h2><div class="meta mi" id="mmeta"></div>
+      <p class="mi" id="md"></p>
+      <div class="hb mi"><button class="btn mag" id="mplay">&#9654; Play</button><button class="like" id="mlike" aria-pressed="false">&#9825; Like</button></div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div id="player" class="player" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+  <div class="glow" id="glow"></div>
+  <div class="player-inner">
+  <div class="pwrap" id="pwrap">
+    <canvas id="scr" width="640" height="360"></canvas><video id="rv" playsinline style="display:none;width:100%;height:100%;background:#000"></video>
+    <div class="cc" id="cc"></div>
+    <div class="ptitle"><button class="btn ghost" id="pback" style="padding:6px 16px">&#8249; Back</button><b id="ptl"></b></div>
+    <div class="ctrl glass">
+      <div class="scrub"><input type="range" id="seek" min="0" max="100" value="0" aria-label="Seek"><output id="tip">0:00</output></div>
+      <div class="crow"><button id="pp" aria-label="Play">&#9654;</button><span id="tm">0:00</span><button id="mute" aria-label="Mute">Vol</button><input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume"><span class="sp"></span><button id="cct" aria-pressed="true">CC</button><button id="spd" aria-label="Playback speed">1&times;</button><button id="pip">PiP</button><button id="fs" aria-label="Fullscreen">&#9974;</button></div>
+    </div>
+  </div>
+  <div class="clips-bar" id="clipsBar" hidden>
+    <h4>Clips in this post</h4>
+    <div class="clips-track" id="clipsTrack"></div>
+  </div>
+  <div class="photos-bar" id="photosBar" hidden>
+    <h4>Photos</h4>
+    <div class="photos-track" id="photosTrack"></div>
+  </div>
+  <div class="recs-bar" id="recsBar">
+    <h4>Related videos</h4>
+    <div class="recs-track" id="recsTrack"></div>
+  </div>
+  </div>
+  <video id="pipv" muted playsinline style="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none"></video>
+  <div id="lightbox" class="lightbox" hidden><button class="lx-close" id="lxClose" aria-label="Close">&#10005;</button><button class="lx-nav lx-prev" id="lxPrev" aria-label="Previous photo">&#8249;</button><img id="lxImg" alt=""><button class="lx-nav lx-next" id="lxNext" aria-label="Next photo">&#8250;</button><div class="lx-count" id="lxCount"></div></div>
+</div>
+
+<div id="boss" hidden><h1>Q3 planning - Document</h1><p>Budget alignment, headcount review and vendor consolidation notes. Draft for discussion. Press any key to return.</p></div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "freakistan",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Fast static frontend + serverless API proxy for Vercel",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "vercel dev"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIS — Crafting Worlds Beyond Imagination</title>
+  <meta name="description" content="AETHERIS is an independent AAA interactive entertainment studio crafting atmospheric worlds and next-generation narrative experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient ray-traced cursor halo -->
+  <div class="ambient-glow-backdrop" aria-hidden="true"></div>
+
+  <!-- Minimal Floating Glassmorphic Navbar -->
+  <header class="navbar-shell" id="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand" aria-label="Aetheris Home">
+        <svg class="brand-mark-sm" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 2.5L28.5 16L16 29.5L3.5 16L16 2.5Z" stroke="url(#navGrad)" stroke-width="1.5" />
+          <path d="M16 8.5L23 16L16 23.5L9 16L16 8.5Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.25" />
+          <circle cx="16" cy="16" r="2" fill="#38bdf8" />
+          <defs>
+            <linearGradient id="navGrad" x1="3.5" y1="2.5" x2="28.5" y2="29.5" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8" />
+              <stop offset="0.5" stop-color="#e2e8f0" />
+              <stop offset="1" stop-color="#7c3aed" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="nav-wordmark">AETHERIS</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#games" class="nav-link">Games</a></li>
+        <li><a href="#studio" class="nav-link">Studio</a></li>
+        <li><a href="#careers" class="nav-link">Careers</a></li>
+        <li><a href="#news" class="nav-link">News</a></li>
+        <li><a href="#support" class="nav-link">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Hero Showcase">
+      <div class="hero-media">
+        <img src="assets/hero-world.jpg" alt="Dark atmospheric game world with monolithic ruins and volumetric cyan and violet light" class="hero-bg" id="hero-parallax" />
+        <canvas id="volumetric-particles" class="hero-particles" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-light-shaft" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content">
+        <!-- Centered Fictional AAA Studio Logo -->
+        <div class="hero-logo-lockup reveal">
+          <svg class="hero-emblem" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M36 4L66 36L36 68L6 36L36 4Z" stroke="url(#heroEmblemOuter)" stroke-width="1.4" />
+            <path d="M36 13L59 36L36 59L13 36L36 13Z" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+            <path d="M36 22L48 36L36 50L24 36L36 22Z" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.2" />
+            <path d="M36 4V22M36 50V68M6 36H24M48 36H66" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+            <circle cx="36" cy="36" r="3.2" fill="#38bdf8" />
+            <defs>
+              <linearGradient id="heroEmblemOuter" x1="6" y1="4" x2="66" y2="68" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8" />
+                <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85" />
+                <stop offset="1" stop-color="#7c3aed" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="hero-wordmark">AETHERIS</span>
+        </div>
+
+        <h1 class="hero-headline reveal">Crafting Worlds Beyond Imagination</h1>
+        <p class="hero-subheadline reveal">
+          An independent AAA studio forging atmospheric universes, proprietary rendering craft, and unforgettable interactive cinema.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#games" class="btn btn-primary">
+            <span>Explore Our Worlds</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-glass" id="open-reel-btn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 3.2L12.8 8L4.5 12.8V3.2Z" fill="currentColor" />
+            </svg>
+            <span>Watch Studio Reel</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="scroll-label">Scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section class="section section-games" id="games">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="eyebrow">Portfolio &middot; Selected Worlds</span>
+            <h2 class="section-title">Featured Games</h2>
+          </div>
+          <p class="section-lead">
+            Original interactive properties engineered from the ground up with bespoke lighting, sound, and narrative fidelity.
+          </p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card glass-surface reveal" data-game="solstice">
+            <div class="game-media">
+              <img src="assets/game-solstice.jpg" alt="Solstice Zero key art showing orbital explorer facing a ringed megastructure" loading="lazy" />
+              <div class="game-gradient"></div>
+            </div>
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="game-genre">Sci-Fi Action RPG</span>
+                <span class="game-status">2027</span>
+              </div>
+              <h3 class="game-title">Solstice: Zero</h3>
+              <p class="game-tagline">Traverse fractured orbital monoliths at the edge of a dying star.</p>
+              <button type="button" class="card-action" data-open-game="solstice">
+                <span>View Dossier</span>
+                <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="game-card glass-surface reveal" data-game="veil">
+            <div class="game-media">
+              <img src="assets/game-veil.jpg" alt="Veil of Ancients key art depicting a sunken obsidian vault and volumetric light shafts" loading="lazy" />
+              <div class="game-gradient"></div>
+            </div>
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="game-genre">Atmospheric Adventure</span>
+                <span class="game-status status-accent">2026</span>
+              </div>
+              <h3 class="game-title">Veil of Ancients</h3>
+              <p class="game-tagline">Descend into submerged cathedrals where memory shapes architecture.</p>
+              <button type="button" class="card-action" data-open-game="veil">
+                <span>View Dossier</span>
+                <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="game-card glass-surface reveal" data-game="chronicle">
+            <div class="game-media">
+              <img src="assets/game-chronicle.jpg" alt="Chronicle IX key art featuring rain-slicked obsidian towers with subtle cyan reflections" loading="lazy" />
+              <div class="game-gradient"></div>
+            </div>
+            <div class="game-body">
+              <div class="game-meta">
+                <span class="game-genre">Tactical Odyssey</span>
+                <span class="game-status">Available Now</span>
+              </div>
+              <h3 class="game-title">Chronicle IX</h3>
+              <p class="game-tagline">Precision squad command across an unforgiving nocturnal megacity.</p>
+              <button type="button" class="card-action" data-open-game="chronicle">
+                <span>View Dossier</span>
+                <span class="arrow">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal "Our Vision" Section -->
+    <section class="section section-vision" id="studio">
+      <div class="vision-ambient-orb orb-cyan" aria-hidden="true"></div>
+      <div class="vision-ambient-orb orb-violet" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="vision-panel glass-surface reveal">
+          <div class="vision-top-row">
+            <div class="vision-statement-col">
+              <span class="eyebrow">Our Vision</span>
+              <h2 class="vision-headline">
+                Technology in silent service of emotion.
+              </h2>
+            </div>
+            <div class="vision-copy-col">
+              <p class="vision-copy">
+                We reject visual noise and disposable spectacle. At Aetheris, every shader, acoustics pass, and narrative beat is sculpted to create quiet awe—worlds that feel physical, consequential, and enduring.
+              </p>
+              <div class="vision-metrics">
+                <div class="metric-item">
+                  <span class="metric-value">120<small>Hz</small></span>
+                  <span class="metric-label">Path-Traced Pipeline</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                  <span class="metric-value">140<small>+</small></span>
+                  <span class="metric-label">Artists &amp; Engineers</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item">
+                  <span class="metric-value">03</span>
+                  <span class="metric-label">Global Studios</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vision-pillars">
+            <div class="pillar-item">
+              <span class="pillar-index">01</span>
+              <h3 class="pillar-title">Aether Engine</h3>
+              <p class="pillar-desc">Proprietary real-time global illumination, volumetric fog physics, and sub-millisecond input precision.</p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-index">02</span>
+              <h3 class="pillar-title">Authorial Worlds</h3>
+              <p class="pillar-desc">Hand-crafted architectural storytelling free from procedural bloat or synthetic filler.</p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-index">03</span>
+              <h3 class="pillar-title">Enduring Craft</h3>
+              <p class="pillar-desc">Disciplined multi-year production cycles built around artist autonomy and zero crunch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- World-Class Team Section -->
+    <section class="section section-team" id="team">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="eyebrow">Leadership &middot; Zurich &bull; Montreal &bull; Tokyo</span>
+            <h2 class="section-title">World-Class Team</h2>
+          </div>
+          <p class="section-lead">
+            Veterans of landmark interactive cinema, real-time graphics research, and orchestral audio design.
+          </p>
+        </div>
+
+        <div class="team-showcase-layout">
+          <div class="team-portraits-grid">
+            <article class="team-card glass-surface reveal">
+              <div class="team-portrait">
+                <img src="assets/team-1.jpg" alt="Portrait of Henrik Lindqvist, Co-Founder and Chief Creative Officer" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <span class="team-city">Zurich &bull; Co-Founder</span>
+                <h3 class="team-name">Henrik Lindqvist</h3>
+                <p class="team-role">Chief Creative Officer &mdash; 18 years directing landmark narrative and atmospheric action titles.</p>
+              </div>
+            </article>
+
+            <article class="team-card glass-surface reveal">
+              <div class="team-portrait">
+                <img src="assets/team-3.jpg" alt="Portrait of Marcus Vance, Co-Founder and Executive Narrative Director" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <span class="team-city">Montreal &bull; Co-Founder</span>
+                <h3 class="team-name">Marcus Vance</h3>
+                <p class="team-role">Executive Narrative Director &mdash; Architect of world lore, performance capture, and reactive storytelling.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="discipline-grid">
+            <article class="discipline-card glass-surface reveal">
+              <div class="discipline-head">
+                <span class="discipline-monogram">ST</span>
+                <span class="discipline-city">Zurich</span>
+              </div>
+              <h3 class="team-name">Sora Takahashi</h3>
+              <p class="team-role">Chief Technology Officer</p>
+              <span class="discipline-focus">Aether Engine 4 &bull; Path Tracing</span>
+            </article>
+
+            <article class="discipline-card glass-surface reveal">
+              <div class="discipline-head">
+                <span class="discipline-monogram">FH</span>
+                <span class="discipline-city">Zurich</span>
+              </div>
+              <h3 class="team-name">Freja Holm</h3>
+              <p class="team-role">Principal Art Director</p>
+              <span class="discipline-focus">World Architecture &bull; Lighting</span>
+            </article>
+
+            <article class="discipline-card glass-surface reveal">
+              <div class="discipline-head">
+                <span class="discipline-monogram">JK</span>
+                <span class="discipline-city">Tokyo</span>
+              </div>
+              <h3 class="team-name">Kenji Sato</h3>
+              <p class="team-role">Combat &amp; Kinematics Director</p>
+              <span class="discipline-focus">Motion Capture &bull; Feel Systems</span>
+            </article>
+
+            <article class="discipline-card glass-surface reveal">
+              <div class="discipline-head">
+                <span class="discipline-monogram">ER</span>
+                <span class="discipline-city">Montreal</span>
+              </div>
+              <h3 class="team-name">Elena Rostova</h3>
+              <p class="team-role">Audio &amp; Acoustic Director</p>
+              <span class="discipline-focus">Spatial Ray-Audio &bull; Score</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Clean Careers Invitation Strip -->
+        <div class="careers-bar glass-surface reveal" id="careers">
+          <div class="careers-copy">
+            <span class="eyebrow">Careers at Aetheris</span>
+            <h3 class="careers-title">Join an uncompromising craft culture.</h3>
+            <p class="careers-desc">14 open roles across Rendering Engineering, World Art, Sound Design, and Narrative Systems.</p>
+          </div>
+          <button type="button" class="btn btn-glass" id="open-careers-btn">
+            <span>Explore Open Positions</span>
+            <span class="arrow">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News / Studio Updates -->
+    <section class="section section-news" id="news">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-heading-group">
+            <span class="eyebrow">Dispatches &middot; Studio Updates</span>
+            <h2 class="section-title">Latest News</h2>
+          </div>
+          <p class="section-lead">
+            Engineering monographs, studio milestones, and announcements from our global teams.
+          </p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card glass-surface reveal" data-news="engine">
+            <div class="news-top">
+              <span class="news-tag tag-cyan">Engineering</span>
+              <time datetime="2026-11-18" class="news-date">Nov 18, 2026</time>
+            </div>
+            <h3 class="news-title">Inside Aether Engine 4: Real-Time Volumetric Light Transport</h3>
+            <p class="news-excerpt">
+              How our graphics team achieved cinema-grade atmospheric scattering and wet-surface ray reflections without frame-rate compromise.
+            </p>
+            <button type="button" class="card-action" data-open-news="engine">
+              <span>Read Dispatch</span>
+              <span class="arrow">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="news-card glass-surface reveal" data-news="veil-update">
+            <div class="news-top">
+              <span class="news-tag tag-violet">Production</span>
+              <time datetime="2026-10-29" class="news-date">Oct 29, 2026</time>
+            </div>
+            <h3 class="news-title">Veil of Ancients Enters Final Acoustic &amp; Orchestral Mixing</h3>
+            <p class="news-excerpt">
+              Recorded across Zurich and Reykjavik, our adaptive spatial score responds seamlessly to subterranean geometry.
+            </p>
+            <button type="button" class="card-action" data-open-news="veil-update">
+              <span>Read Dispatch</span>
+              <span class="arrow">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="news-card glass-surface reveal" data-news="tokyo">
+            <div class="news-top">
+              <span class="news-tag tag-neutral">Studio</span>
+              <time datetime="2026-09-14" class="news-date">Sep 14, 2026</time>
+            </div>
+            <h3 class="news-title">Expanding Our Tokyo Combat &amp; Animation Research Lab</h3>
+            <p class="news-excerpt">
+              Welcoming thirty-five senior technical animators and motion-capture specialists to shape the physicality of Solstice: Zero.
+            </p>
+            <button type="button" class="card-action" data-open-news="tokyo">
+              <span>Read Dispatch</span>
+              <span class="arrow">&rarr;</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Institutional Strip -->
+    <section class="section section-support" id="support">
+      <div class="container">
+        <div class="support-grid glass-surface reveal">
+          <div class="support-main">
+            <span class="eyebrow">Support &amp; Relations</span>
+            <h2 class="support-title">Precision service for players and partners.</h2>
+            <p class="support-desc">Dedicated account assistance, technical telemetry diagnostics, press assets, and institutional inquiries.</p>
+          </div>
+          <div class="support-links">
+            <a href="#support" class="support-item" data-modal-notice="Player Support">
+              <span class="support-item-label">Player Support Portal</span>
+              <span class="support-item-meta">24/7 Account &amp; Technical Help &rarr;</span>
+            </a>
+            <a href="#support" class="support-item" data-modal-notice="Press & Media Kit">
+              <span class="support-item-label">Press &amp; Media Kit</span>
+              <span class="support-item-meta">8K Key Art, Logos &amp; Fact Sheets &rarr;</span>
+            </a>
+            <a href="#support" class="support-item" data-modal-notice="Security & Bug Bounty">
+              <span class="support-item-label">Security &amp; Trust</span>
+              <span class="support-item-meta">Responsible Disclosure &amp; Fair Play &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Premium Footer -->
+  <footer class="site-footer">
+    <div class="footer-hairline" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-logo">
+            <svg class="brand-mark-sm" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M16 2.5L28.5 16L16 29.5L3.5 16L16 2.5Z" stroke="url(#footGrad)" stroke-width="1.5" />
+              <path d="M16 8.5L23 16L16 23.5L9 16L16 8.5Z" stroke="rgba(255,255,255,0.8)" stroke-width="1.25" />
+              <circle cx="16" cy="16" r="2" fill="#38bdf8" />
+              <defs>
+                <linearGradient id="footGrad" x1="3.5" y1="2.5" x2="28.5" y2="29.5" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="0.5" stop-color="#e2e8f0" />
+                  <stop offset="1" stop-color="#7c3aed" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="footer-wordmark">AETHERIS</span>
+          </a>
+          <p class="footer-tagline">Crafting worlds beyond imagination. Established 2019 in Zurich.</p>
+        </div>
+
+        <div class="footer-nav-columns">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Worlds</h4>
+            <ul>
+              <li><a href="#games">Solstice: Zero</a></li>
+              <li><a href="#games">Veil of Ancients</a></li>
+              <li><a href="#games">Chronicle IX</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Company</h4>
+            <ul>
+              <li><a href="#studio">Our Vision</a></li>
+              <li><a href="#team">Leadership</a></li>
+              <li><a href="#careers">Careers</a></li>
+              <li><a href="#news">Newsroom</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Connect</h4>
+            <div class="social-row">
+              <a href="#top" class="social-btn" aria-label="X / Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a href="#top" class="social-btn" aria-label="YouTube">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <a href="#top" class="social-btn" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a href="#top" class="social-btn" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 Aetheris Interactive AG. All rights reserved.</p>
+        <div class="legal-links">
+          <a href="#support">Privacy Policy</a>
+          <a href="#support">Terms of Service</a>
+          <a href="#support">Cookie Preferences</a>
+          <a href="#support">Legal &amp; Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Glassmorphic Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel glass-surface">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

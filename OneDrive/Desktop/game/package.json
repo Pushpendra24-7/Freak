@@ -1,0 +1,10 @@
+{
+  "name": "aetheris-studio-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AETHERIS — Ultra-premium dark-mode AAA gaming company website",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
